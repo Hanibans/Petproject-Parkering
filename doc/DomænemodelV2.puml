@@ -1,29 +1,29 @@
 @startuml
 !pragma layout smetana
 
-class Bruger{
+object Bruger{
 - name
 - password
 }
-class Parkering{
+object Parkering{
 - availbility
 - capacity
 }
-class Zoner{
+object Zoner{
 + color markings
 }
-class Kort{
+object Kort{
  + markings
 }
-class Bil{
+object Bil{
 - license
 }
-class Betaling{
+object Betaling{
 - price
 - startTime
 - endTime
 }
-class BilType{
+object BilType{
 - name id
 }
 
