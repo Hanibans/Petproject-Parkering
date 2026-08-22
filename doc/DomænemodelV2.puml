@@ -1,41 +1,43 @@
 @startuml
 !pragma layout smetana
 
-object Bruger{
-- name
-- password
+object User{
+- phoneNumber
+- mail
 }
-object Parkering{
-- availbility
-- capacity
+object Parking{
+- totalCapacity
+- parkingSpotsAvailability
 }
-object Zoner{
-+ color markings
+object Zone{
++ name
++ color
++ pricePerHour
 }
-object Kort{
- + markings
+object Map{
+ + zoneMarkings
 }
-object Bil{
-- license
+object Car{
+- licensePlate
+- carType
 }
-object Betaling{
+object Payment{
 - price
 - startTime
 - endTime
 }
-object BilType{
-- name id
+object ParkingSpotType{
+- name
 }
 
 
-Bruger --> Bil  : has-a
-Bil --> BilType  : has-a
-BilType --> Zoner
-Bruger --> Kort  : has-a
-Kort ---> Zoner : shows
-Zoner ---> Parkering : shows
-
-Parkering --> Betaling : has-a
+User "1" --> "1..*" Car  : owns
+Car "1" --> "1..*" ParkingSpotType  : allowed in
+User --> Map  : views
+Map "1" ---> "1..*" Zone : shows
+Zone "1" ---> "1..*" Parking : contains
+Parking "1" --> "1..*" ParkingSpotType : has
+Parking --> Payment : results in
 
 
 
