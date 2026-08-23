@@ -1,0 +1,45 @@
+@startuml
+!pragma layout smetana
+
+object User{
+- phoneNumber
+- mail
+}
+object Parking{
+- totalCapacity
+- parkingSpotsAvailability
+}
+object Zone{
++ name
++ color
++ pricePerHour
+}
+object Map{
+ + zoneMarkings
+}
+object Car{
+- licensePlate
+- carType
+}
+object Payment{
+- price
+- startTime
+- endTime
+}
+object ParkingSpotType{
+- name
+}
+
+
+User "1" --> "1..*" Car  : owns
+Car "1" --> "1..*" ParkingSpotType  : allowed in
+User --> Map  : views
+Map "1" ---> "1..*" Zone : shows
+Zone "1" ---> "1..*" Parking : contains
+Parking "1" --> "1..*" ParkingSpotType : has
+Parking --> Payment : results in
+
+
+
+
+@enduml
