@@ -4,6 +4,8 @@
 object User{
 - phoneNumber
 - mail
+- licensePlate
+- password
 }
 object Parking{
 
