@@ -6,16 +6,17 @@ object User{
 - mail
 }
 object Parking{
-- totalCapacity
-- parkingSpotsAvailability
+
 }
 object Zone{
 + name
 + color
 + pricePerHour
+- totalCapacity
+- parkingSpotsAvailability
 }
 object Map{
- + zoneMarkings
+ + zones
 }
 object Car{
 - licensePlate
@@ -31,13 +32,14 @@ object ParkingSpotType{
 }
 
 
-User "1" --> "1..*" Car  : owns
-Car "1" --> "1..*" ParkingSpotType  : allowed in
-User --> Map  : views
-Map "1" ---> "1..*" Zone : shows
-Zone "1" ---> "1..*" Parking : contains
-Parking "1" --> "1..*" ParkingSpotType : has
-Parking --> Payment : results in
+User "1" -- "1..*" Car  : owns
+Car "1" -- "1..*" ParkingSpotType  : allowed in
+User -- Map  : views
+Map "1" -- "1..*" Zone : shows
+Zone "1" -- "0..*" Parking : contains
+Parking "1" -- "1..*" ParkingSpotType : has
+Parking -- Payment : results in
+Car -- Payment
 
 
 
