@@ -7,8 +7,8 @@ object User{
 - password
 }
 object Parking{
-- ParkingStartTime
-- ParkingEndTime
+- parkingStartTime
+- parkingEndTime
 }
 object Zone{
 + name
