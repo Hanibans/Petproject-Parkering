@@ -4,11 +4,11 @@
 object User{
 - phoneNumber
 - mail
-- licensePlate
 - password
 }
 object Parking{
-
+- ParkingStartTime
+- ParkingEndTime
 }
 object Zone{
 + name
@@ -25,9 +25,7 @@ object Car{
 - carType
 }
 object Payment{
-- price
-- startTime
-- endTime
+- totalCost
 }
 object ParkingSpotType{
 - name
@@ -37,11 +35,11 @@ object ParkingSpotType{
 User "1" -- "1..*" Car  : owns
 Car "1" -- "1..*" ParkingSpotType  : allowed in
 User "1" -- "1" Map  : views
-Map "1" -- "1..*" Zone : shows
-Zone "1" -- "0..*" Parking : contains
-Parking "1" -- "1..*" ParkingSpotType : has
-Parking -- Payment : results in
-Car -- Payment
+Map "1" - "1..*" Zone : shows
+Zone "1" --- "0..*" Parking : contains
+Parking "1" - "1..*" ParkingSpotType : has
+Parking "1" -- "1" Payment : results in
+Car "1" --- "0..*" Parking : parks
 
 
 
