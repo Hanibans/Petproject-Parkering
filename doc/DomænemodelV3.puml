@@ -34,7 +34,7 @@ object ParkingSpotType{
 
 User "1" -- "1..*" Car  : owns
 Car "1" -- "1..*" ParkingSpotType  : allowed in
-User -- Map  : views
+User "1" -- "1" Map  : views
 Map "1" -- "1..*" Zone : shows
 Zone "1" -- "0..*" Parking : contains
 Parking "1" -- "1..*" ParkingSpotType : has
